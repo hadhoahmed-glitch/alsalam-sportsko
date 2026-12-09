@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملعب السلام الرياضي - خورشيد | ملعب سداسي وأكاديميات 24 ساعة</title>
+  <meta name="description" content="ملعب السلام الرياضي السداسي في منطقة خورشيد مفتوح 24 ساعة: ملعب، سايبر، كافيه، ملاهي، أكاديمية كورة كابتن أحمد ياقوت، كونغ فو كابتن حسن دسوقي، وكاراتيه كابتن مصطفى صالح بإدارة أ. أشرف هدهود." />
+  <meta name="keywords" content="ملعب السلام الرياضي, خورشيد, ملعب سداسي, أكاديمية كورة, كابتن أحمد ياقوت, كونغ فو, كابتن حسن دسوقي, كاراتيه, كابتن مصطفى صالح, أشرف هدهود, أحمد هدهود, سايبر, كافيه, ملاهي, حجز ملاعب" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hadhoahmed-glitch.github.io/alsalam-sports/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="ملعب السلام الرياضي - خورشيد | 24 ساعة" />
+  <meta property="og:description" content="ملعب سداسي وأكاديميات رياضية وسايبر وكافيه وملاهي في منطقة خورشيد على مدار 24 ساعة." />
+  <meta property="og:url" content="https://hadhoahmed-glitch.github.io/alsalam-sports/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    "name": "ملعب السلام الرياضي",
+    "description": "ملعب سداسي وأكاديميات رياضية وخدمات ترفيهية مفتوحة 24 ساعة في منطقة خورشيد.",
+    "url": "https://hadhoahmed-glitch.github.io/alsalam-sports/",
+    "telephone": "+201145455977",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "خورشيد",
+      "addressCountry": "EG"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Custom visual themes, dynamic ball animations, click ripples & interactive motion */
+    :root {
+      --bg-canvas: #050a12;
+      --surface-glass: rgba(13, 23, 38, 0.76);
+      --border-line: rgba(125, 211, 252, 0.16);
+      --pitch-green: #22c55e;
+      --pitch-glow: rgba(34, 197, 94, 0.42);
+      --sky-neon: #38bdf8;
+      --amber-star: #facc15;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #0d2238 0%, var(--bg-canvas) 68%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Interactive Ball Stage Canvas */
+    #balls-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Click / Tap Ripple Shockwave */
+    .click-ripple {
+      position: fixed;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2.5px solid var(--sky-neon);
+      box-shadow: 0 0 18px var(--pitch-glow), inset 0 0 12px rgba(56, 189, 248, 0.35);
+      transform: translate(-50%, -50%) scale(0.2);
+      pointer-events: none;
+      z-index: 9999;
+      animation: shockwaveOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shockwaveOut {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.25);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(4.2);
+      }
+    }
+
+    /* Floating Spark Particles on Click */
+    .click-spark {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      animation: sparkBurst 0.55s ease-out forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1);
+      }
+    }
+
+    /* Keep content above background balls */
+    .app-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glassmorphism Cards & Panels */
+    .glass-box {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-line);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-box:hover {
+      border-color: rgba(34, 197, 94, 0.45);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58), 0 0 24px rgba(34, 197, 94, 0.14);
+    }
+
+    /* Tactile Buttons with Click Pop */
+    .action-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .action-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Messi vs Ronaldo Interactive Challenge Stage */
+    .duel-fighter {
+      transform-origin: 50% 90%;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .duel-lunge-right {
+      transform: translateX(30px) scale(1.05) rotate(3deg);
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.72));
+    }
+
+    .duel-lunge-left {
+      transform: translateX(-30px) scale(1.05) rotate(-3deg);
+      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.72));
+    }
+
+    .duel-hit {
+      transform: translateX(6px) scale(0.95) rotate(-2deg);
+      filter: brightness(1.32);
+    }
+
+    .kick-active-right {
+      transform: rotate(-38deg);
+      transform-origin: 118px 195px;
+      transition: transform 0.22s ease;
+    }
+
+    .kick-active-left {
+      transform: rotate(38deg);
+      transform-origin: 302px 195px;
+      transition: transform 0.22s ease;
+    }
+
+    @keyframes clashFlash {
+      0% { opacity: 0; transform: scale(0.4); }
+      45% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 0; transform: scale(1.7); }
+    }
+
+    .clash-burst {
+      animation: clashFlash 0.48s ease-out forwards;
+    }
+
+    @keyframes goalPop {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.55); }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+      80% { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -75%) scale(0.9); }
+    }
+
+    .goal-banner-anim {
+      animation: goalPop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Service Card Interactive Tilt */
+    .sport-card {
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sport-card:active {
+      transform: scale(0.97) !important;
+    }
+
+    /* Toast Banner */
+    #toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 120px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--pitch-green);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 16px;
+      font-weight: 800;
+      z-index: 10000;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    #toast-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Bouncing & Cursor-Reactive Balls Canvas -->
+  <canvas id="balls-stage"></canvas>
+
+  <!-- Toast Message Box -->
+  <div id="toast-banner"></div>
+
+  <div class="app-layer">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-sky-300/15 bg-slate-950/80 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-green-500 to-sky-400 text-slate-950 shadow-lg shadow-emerald-500/30">
+            <i class="fa-solid fa-futbol text-2xl animate-spin" style="animation-duration: 12s;"></i>
+          </div>
+          <div>
+            <h1 id="ui-brand-name" class="text-lg sm:text-xl font-black tracking-tight text-white">ملعب السلام الرياضي</h1>
+            <p class="text-xs font-bold text-emerald-400">منطقة خورشيد • مفتوح 24 ساعة</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-sm font-bold">
+          <a href="#hero-section" class="rounded-xl px-3 py-2 text-slate-300 hover:bg-white/5 hover:text-emerald-400 transition">الرئيسية</a>
+          <a href="#facilities-section" class="rounded-xl px-3 py-2 text-slate-300 hover:bg-white/5 hover:text-emerald-400 transition">الأقسام والكباتن</a>
+          <a href="#booking-section" class="rounded-xl px-3 py-2 text-slate-300 hover:bg-white/5 hover:text-emerald-400 transition">احجز ميعادك</a>
+          <div id="client-header-slot"></div>
+          <button id="admin-header-btn" onclick="openAdminGate()" class="action-btn rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-2 text-amber-300 hover:bg-amber-400/20">
+            <i class="fa-solid fa-shield-halved"></i> <span id="admin-header-label">الإدارة</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section with Messi vs Ronaldo Hexagonal Challenge & Interactive Balls -->
+    <section id="hero-section" class="mx-auto max-w-7xl px-4 pt-10 pb-14">
+      <div class="glass-box grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10">
+        <div class="lg:col-span-7 space-y-5 text-right">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-300">
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            شغال 24 ساعة في كل حاجة • ملعب، سايبر، كافيه، ملاهي وأكاديميات
+          </div>
+
+          <h2 id="ui-hero-title" class="text-3xl sm:text-5xl font-black leading-tight bg-gradient-to-l from-white via-emerald-300 to-sky-300 bg-clip-text text-transparent">
+            متعة الكورة والرياضة في خورشيد على أصولها
+          </h2>
+
+          <p id="ui-hero-desc" class="text-base sm:text-lg leading-relaxed text-slate-300">
+            استمتع بأقوى الأجواء في ملعب السلام الرياضي السداسي بإدارة <strong class="text-white" id="ui-manager-inline">أ. أشرف هدهود</strong>، وتحكيم <strong class="text-amber-300">أحمد هدهود</strong> في المنتصف. سجل دخولك برقمك واحجز ميعادك فوراً، ومعانا أكاديمية كورة كابتن أحمد ياقوت، كونغ فو كابتن حسن دسوقي، وكاراتيه كابتن مصطفى صالح.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-3.5">
+              <div class="text-xs text-slate-400 font-bold">مدير المكان</div>
+              <div id="ui-manager-card" class="text-sm sm:text-base font-extrabold text-amber-300 mt-0.5">أ. أشرف هدهود</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-3.5">
+              <div class="text-xs text-slate-400 font-bold">حكم المنتصف</div>
+              <div class="text-sm sm:text-base font-extrabold text-yellow-300 mt-0.5">أحمد هدهود</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-3.5">
+              <div class="text-xs text-slate-400 font-bold">الموقع</div>
+              <div id="ui-location-card" class="text-sm sm:text-base font-extrabold text-sky-300 mt-0.5">منطقة خورشيد</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-3.5">
+              <div class="text-xs text-slate-400 font-bold">التواصل والمساعدة</div>
+              <div id="ui-phone-card" class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">01145455977 • 01551503855</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#booking-section" class="action-btn inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-400 px-6 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-lg shadow-emerald-500/30">
+              <i class="fa-solid fa-calendar-plus"></i> احجز ميعادك الآن
+            </a>
+            <button type="button" onclick="boostAllBalls()" class="action-btn inline-flex items-center gap-2 rounded-2xl border border-sky-400/40 bg-sky-500/15 px-5 py-3.5 text-sm sm:text-base font-extrabold text-sky-200">
+              <i class="fa-solid fa-baseball-bat-ball"></i> شوط الكور في الشاشة!
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="messi-stage w-full max-w-md">
+            <div class="messi-halo"></div>
+            <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-950/90 p-3 shadow-2xl">
+              <div class="mb-2 flex items-center justify-between gap-2 text-xs font-extrabold">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="mode-btn-football" onclick="setChallengeMode('football')" class="action-btn rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-slate-950">
+                    الكورة
+                  </button>
+                  <button type="button" id="mode-btn-karate" onclick="setChallengeMode('karate')" class="action-btn rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold text-amber-300 border border-amber-400/30">
+                    الكاراتيه
+                  </button>
+                </div>
+                <span id="challenge-mode-badge" class="rounded-full bg-sky-400/15 px-2.5 py-0.5 text-sky-300 border border-sky-400/30">تحدي الكورة</span>
+              </div>
+
+              <!-- Scoreboard -->
+              <div class="mb-2 flex items-center justify-around rounded-xl border border-white/10 bg-slate-900/80 py-1.5 text-[11px] font-black">
+                <span class="text-sky-300">الأرجنتين (ميسي): <span id="score-messi">0</span></span>
+                <span class="text-amber-300">البرتغال (رونالدو): <span id="score-ronaldo">0</span></span>
+              </div>
+
+              <!-- Speech Bubbles Coming Directly from Mouths -->
+              <div class="relative rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/95 via-emerald-950/55 to-slate-950 p-2">
+                <div class="grid grid-cols-2 gap-2 mb-1">
+                  <div class="relative rounded-xl border border-sky-400/40 bg-slate-950/95 p-2 text-[11px] leading-snug text-sky-100">
+                    <span id="dialogue-speaker-tag" class="mb-0.5 inline-block rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-black text-sky-300">ميسي • الأرجنتين</span>
+                    <div id="dialogue-main-line" class="font-bold">ميسي: الكورة في الجوان يا رونالدو، هجيب هدف دلوقتي!</div>
+                    <span class="block h-2.5 w-2.5 rotate-45 border-b border-r border-sky-400/40 bg-slate-950 mx-auto -mb-3.5 mt-0.5"></span>
+                  </div>
+                  <div class="relative rounded-xl border border-amber-400/40 bg-slate-950/95 p-2 text-[11px] leading-snug text-amber-100">
+                    <span class="mb-0.5 inline-block rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-black text-amber-300">رونالدو • البرتغال</span>
+                    <div id="dialogue-reply-line" class="font-bold">رونالدو: مش هعديها بالساهل، أنا جاهز للجوان وللكاراتيه!</div>
+                    <span class="block h-2.5 w-2.5 rotate-45 border-b border-r border-amber-400/40 bg-slate-950 mx-auto -mb-3.5 mt-0.5"></span>
+                  </div>
+                </div>
+
+                <!-- Goal Celebration Banner -->
+                <div id="goal-celebration-banner" class="hidden absolute left-1/2 top-1/2 z-20 rounded-2xl border-2 border-yellow-300 bg-gradient-to-r from-emerald-600 via-green-500 to-sky-500 px-5 py-2 text-center shadow-2xl">
+                  <div id="goal-scorer-title" class="text-sm font-black text-slate-950">جووول! هدف في الجوان! ⚽🔥</div>
+                </div>
+
+                <svg viewBox="0 0 420 275" class="w-full h-auto" role="img" aria-label="ملعب سداسي 2D بتأثير 3D و4D لتحدي ميسي ورونالدو وحكم المنتصف أحمد هدهود">
+                  <defs>
+                    <linearGradient id="messiKit" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#e0f2fe" />
+                    </linearGradient>
+                    <linearGradient id="cr7Kit" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#facc15" />
+                      <stop offset="100%" stop-color="#ef4444" />
+                    </linearGradient>
+                    <linearGradient id="hexDepth3D" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#166534" stop-opacity="0.78" />
+                      <stop offset="100%" stop-color="#052e16" stop-opacity="0.92" />
+                    </linearGradient>
+                    <radialGradient id="fourDCore" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                      <stop offset="60%" stop-color="#22c55e" stop-opacity="0.14" />
+                      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- 3D & 4D Hexagonal Pitch Arena -->
+                  <polygon points="115,212 305,212 396,238 305,264 115,264 24,238" fill="#020617" opacity="0.55" transform="translate(0, 6)" />
+                  <polygon points="115,208 305,208 396,234 305,260 115,260 24,234" fill="url(#hexDepth3D)" stroke="#86efac" stroke-width="2" />
+                  <polygon points="135,215 285,215 360,234 285,253 135,253 60,234" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.75" />
+                  <ellipse cx="210" cy="234" rx="52" ry="15" fill="url(#fourDCore)" />
+                  <circle cx="210" cy="234" r="24" fill="none" stroke="#facc15" stroke-width="1.2" opacity="0.45" />
+
+                  <!-- Left & Right Goals (جوان) -->
+                  <g id="goal-left">
+                    <rect x="12" y="176" width="22" height="44" rx="4" fill="rgba(56,189,248,0.16)" stroke="#7dd3fc" stroke-width="2.2" />
+                    <path d="M18 176 V220 M24 176 V220 M30 176 V220 M12 187 H34 M12 198 H34 M12 209 H34" stroke="#e0f2fe" stroke-width="0.9" opacity="0.55" />
+                  </g>
+                  <g id="goal-right">
+                    <rect x="386" y="176" width="22" height="44" rx="4" fill="rgba(250,204,21,0.16)" stroke="#fde047" stroke-width="2.2" />
+                    <path d="M392 176 V220 M398 176 V220 M404 176 V220 M386 187 H408 M386 198 H408 M386 209 H408" stroke="#fef08a" stroke-width="0.9" opacity="0.55" />
+                  </g>
+
+                  <!-- CENTER 2D REFEREE: AHMED HADHOOD -->
+                  <g id="center-referee-ahmed" transform="translate(210, 122)">
+                    <line x1="-6" y1="62" x2="-9" y2="96" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+                    <line x1="6" y1="62" x2="9" y2="96" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+                    <rect x="-15" y="28" width="30" height="36" rx="8" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+                    <line x1="-8" y1="28" x2="-8" y2="64" stroke="#0f172a" stroke-width="2.5" />
+                    <line x1="0" y1="28" x2="0" y2="64" stroke="#0f172a" stroke-width="2.5" />
+                    <line x1="8" y1="28" x2="8" y2="64" stroke="#0f172a" stroke-width="2.5" />
+                    <line x1="-15" y1="34" x2="-26" y2="48" stroke="#f1c29b" stroke-width="5.5" stroke-linecap="round" />
+                    <line x1="15" y1="34" x2="26" y2="20" stroke="#f1c29b" stroke-width="5.5" stroke-linecap="round" />
+                    <circle cx="0" cy="14" r="13" fill="#f1c29b" stroke="#0f172a" stroke-width="2" />
+                    <path d="M-12 10 C-11 -2, 11 -2, 12 10 Z" fill="#1e293b" />
+                    <rect x="-34" y="97" width="68" height="15" rx="6" fill="#020617" opacity="0.86" />
+                    <text x="0" y="108" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="900" font-family="Cairo, sans-serif">الحكم: أحمد هدهود</text>
+                  </g>
+
+                  <!-- LEFT FULL-BODY 2D FIGHTER: MESSI -->
+                  <g id="fighter-messi" class="duel-fighter">
+                    <g id="messi-back-leg">
+                      <line x1="106" y1="186" x2="96" y2="226" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" />
+                      <rect x="84" y="223" width="22" height="9" rx="4" fill="#0284c7" />
+                    </g>
+                    <g id="messi-front-leg">
+                      <line x1="128" y1="186" x2="142" y2="226" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+                      <rect x="135" y="223" width="24" height="9" rx="4" fill="#38bdf8" />
+                    </g>
+                    <path d="M84 188 C88 144, 102 132, 118 132 C134 132, 148 144, 152 188 Z" fill="url(#messiKit)" stroke="#0f172a" stroke-width="2" />
+                    <text x="118" y="168" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="Cairo, sans-serif">10</text>
+                    <rect id="messi-belt" x="88" y="175" width="60" height="6" rx="3" fill="#0284c7" class="hidden" />
+                    <line x1="90" y1="145" x2="72" y2="176" stroke="#f1c29b" stroke-width="8" stroke-linecap="round" />
+                    <line id="messi-arm-front" x1="146" y1="145" x2="176" y2="138" stroke="#f1c29b" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="118" cy="102" r="24" fill="#f1c29b" stroke="#0f172a" stroke-width="2" />
+                    <path d="M96 108 C99 123, 108 128, 118 129 C128 128, 137 123, 140 108 C134 117, 127 123, 118 124 C109 123, 102 117, 96 108 Z" fill="#4a2e1b" />
+                    <path d="M94 98 C94 72, 142 72, 142 98 C134 85, 102 85, 94 98 Z" fill="#3b2314" />
+                    <circle cx="110" cy="101" r="2.6" fill="#0f172a" />
+                    <circle cx="126" cy="101" r="2.6" fill="#0f172a" />
+                  </g>
+
+                  <!-- RIGHT FULL-BODY 2D FIGHTER: RONALDO -->
+                  <g id="fighter-ronaldo" class="duel-fighter">
+                    <g id="ronaldo-back-leg">
+                      <line x1="314" y1="186" x2="324" y2="226" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" />
+                      <rect x="314" y="223" width="22" height="9" rx="4" fill="#dc2626" />
+                    </g>
+                    <g id="ronaldo-front-leg">
+                      <line x1="292" y1="186" x2="278" y2="226" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+                      <rect x="261" y="223" width="24" height="9" rx="4" fill="#facc15" />
+                    </g>
+                    <path d="M268 188 C272 144, 286 132, 302 132 C318 132, 332 144, 336 188 Z" fill="url(#cr7Kit)" stroke="#0f172a" stroke-width="2" />
+                    <text x="302" y="168" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="Cairo, sans-serif">7</text>
+                    <rect id="ronaldo-belt" x="272" y="175" width="60" height="6" rx="3" fill="#facc15" class="hidden" />
+                    <line x1="330" y1="145" x2="348" y2="176" stroke="#eab38c" stroke-width="8" stroke-linecap="round" />
+                    <line id="ronaldo-arm-front" x1="274" y1="145" x2="244" y2="138" stroke="#eab38c" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="302" cy="102" r="24" fill="#eab38c" stroke="#0f172a" stroke-width="2" />
+                    <path d="M278 97 C280 72, 324 72, 326 99 C316 85, 288 85, 278 97 Z" fill="#1e293b" />
+                    <circle cx="294" cy="101" r="2.6" fill="#0f172a" />
+                    <circle cx="310" cy="101" r="2.6" fill="#0f172a" />
+                  </g>
+
+                  <!-- Football Ball (Shown in Football Mode) -->
+                  <g id="duel-football" transform="translate(210, 234)">
+                    <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                    <polygon points="0,-4.5 4.5,-1.5 3,4 -3,4 -4.5,-1.5" fill="#0f172a" />
+                  </g>
+
+                  <!-- Clash Impact Burst -->
+                  <g id="duel-impact" transform="translate(210, 148)" class="opacity-0">
+                    <circle cx="0" cy="0" r="22" fill="#facc15" opacity="0.45" />
+                    <path d="M-24 0 L24 0 M0 -24 L0 24 M-16 -16 L16 16 M16 -16 L-16 16" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                  </g>
+                </svg>
+
+                <div id="duel-status-text" class="mt-1 text-center text-xs font-extrabold text-sky-200">
+                  اضغط تحدي لتشوف ميسي ورونالدو في الملعب السداسي!
+                </div>
+              </div>
+
+              <!-- Challenge Trigger Buttons -->
+              <div class="mt-2 space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="triggerHeroDuel('messi')" class="action-btn rounded-xl bg-sky-500/20 border border-sky-400/40 py-2 text-xs font-black text-sky-200">
+                    <i class="fa-solid fa-bolt"></i> هجمة ميسي (الأرجنتين)
+                  </button>
+                  <button type="button" onclick="triggerHeroDuel('ronaldo')" class="action-btn rounded-xl bg-amber-400/20 border border-amber-400/40 py-2 text-xs font-black text-amber-200">
+                    <i class="fa-solid fa-fire"></i> هجمة رونالدو (البرتغال)
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-slate-300">
+                  <span class="flex items-center gap-1.5 text-emerald-300">
+                    <i class="fa-solid fa-futbol"></i> ملعب السلام السداسي • خورشيد
+                  </span>
+                  <button type="button" onclick="boostAllBalls()" class="action-btn rounded-full bg-white/10 px-3 py-1 text-[11px] text-sky-300 hover:bg-white/20">
+                    حرك الكور +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities & Academies Section -->
+    <section id="facilities-section" class="mx-auto max-w-7xl px-4 pb-16">
+      <div class="mb-8 text-center">
+        <h3 class="text-2xl sm:text-4xl font-black text-white">كل اللي تحتاجه في مكان واحد (24 ساعة)</h3>
+        <p class="mt-2 text-slate-400">ملعب، سايبر، كافيه، ملاهي وأكاديميات بأقوى الكباتن — حرك الماوس أو اضغط على أي قسم</p>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Booking & Client Database Section -->
+    <section id="booking-section" class="mx-auto max-w-7xl px-4 pb-20">
+      <div class="mb-8 text-center">
+        <h3 class="text-2xl sm:text-4xl font-black text-white">احجز ميعادك وسجل رقمك في قاعدة البيانات</h3>
+        <p class="mt-2 text-slate-400">سجل دخولك برقمك وكلمة السر علشان حجزك يفضل محفوظ وتتابع حالة الميعاد ورسائل الإدارة</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Client Booking Panel -->
+        <div class="glass-box lg:col-span-8 p-6 sm:p-8">
+          <div id="client-gate-box" class="py-8 text-center space-y-4">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-300 text-3xl border border-sky-400/30">
+              <i class="fa-solid fa-user-lock"></i>
+            </div>
+            <h4 class="text-xl font-black text-white">سجل دخولك بالرقم وكلمة المرور أولاً</h4>
+            <p class="mx-auto max-w-md text-sm text-slate-300 leading-relaxed">
+              لازم تسجل برقم موبايلك وكلمة سر علشان نفتحلك الحجز ونحفظ بياناتك في قاعدة البيانات وتعرف أول بأول إذا كان الميعاد متاح أو لأ.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button type="button" onclick="openClientModal('login')" class="action-btn rounded-2xl bg-gradient-to-r from-emerald-500 to-green-400 px-6 py-3 text-sm font-black text-slate-950">
+                <i class="fa-solid fa-right-to-bracket"></i> تسجيل دخول العميل
+              </button>
+              <button type="button" onclick="openClientModal('register')" class="action-btn rounded-2xl border border-sky-400/40 bg-sky-500/15 px-6 py-3 text-sm font-extrabold text-sky-200">
+                <i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد
+              </button>
+            </div>
+          </div>
+
+          <form id="booking-form" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-200">
+              <span><i class="fa-solid fa-circle-check"></i> مسجل باسم: <strong id="active-client-label"></strong></span>
+              <button type="button" onclick="openClientBookingsModal()" class="underline text-amber-300 hover:text-amber-200">
+                عرض حجوزاتي ورد الإدارة
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">الاسم</label>
+                <input id="book-name" type="text" required class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-2.5 text-white outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">رقم الموبايل</label>
+                <input id="book-phone" type="tel" readonly class="w-full rounded-xl border border-white/10 bg-slate-900/70 px-4 py-2.5 text-emerald-300 font-bold outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">القسم / الأكاديمية</label>
+                <select id="book-service" required class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-2.5 text-white outline-none focus:border-emerald-400"></select>
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">اليوم المطلوب</label>
+                <input id="book-date" type="date" required class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-2.5 text-white outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">الساعة المطلوبة</label>
+                <input id="book-time" type="time" required class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-2.5 text-white outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-bold text-slate-200">ملاحظات أو عدد الساعات</label>
+                <input id="book-notes" type="text" placeholder="مثال: ساعتين ماتش أو حجز سايبر" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-2.5 text-white outline-none focus:border-emerald-400" />
+              </div>
+            </div>
+
+            <button type="submit" class="action-btn w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-green-400 py-3.5 text-base font-black text-slate-950 shadow-lg shadow-emerald-500/25">
+              <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال طلب الحجز
+            </button>
+          </form>
+        </div>
+
+        <!-- Direct Contact & Site Help Card -->
+        <div class="glass-box lg:col-span-4 flex flex-col justify-between p-6 space-y-5">
+          <div class="space-y-3">
+            <span class="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-extrabold text-amber-300 border border-amber-400/30">
+              الأولوية لحجز المواعيد أونلاين
+            </span>
+            <h4 class="text-xl font-black text-white">تواصل مباشر ومساعدة الموقع</h4>
+            <p class="text-sm leading-relaxed text-slate-300">
+              لو الميعاد فاضي هنكلمك ونأكدلك، ولو حابب تتواصل مباشرة مع <strong id="ui-contact-manager" class="text-white">أ. أشرف هدهود</strong> على رقم <strong id="ui-contact-phone" class="text-emerald-300">01145455977</strong>:
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <a id="wa-direct-btn" href="https://wa.me/201145455977" target="_blank" class="action-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-3 text-sm font-black text-slate-950">
+              <i class="fa-brands fa-whatsapp text-lg"></i> واتساب الإدارة (01145455977)
+            </a>
+            <a id="tel-direct-btn" href="tel:01145455977" class="action-btn flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 py-3 text-sm font-extrabold text-white">
+              <i class="fa-solid fa-phone"></i> اتصال هاتفي بالإدارة
+            </a>
+            <div class="rounded-2xl border border-sky-400/30 bg-sky-500/10 p-3 space-y-2">
+              <div class="text-xs font-black text-sky-200 text-center">
+                <i class="fa-solid fa-circle-question"></i> مساعدة الموقع (شرح واستفسار): 01551503855
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="openSiteHelpModal()" class="action-btn flex items-center justify-center gap-1 rounded-xl bg-amber-400 py-2 text-[11px] font-black text-slate-950">
+                  <i class="fa-solid fa-book-open"></i> دليل الموقع
+                </button>
+                <a href="https://wa.me/201551503855?text=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D9%84%D8%B9%D8%A8%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85" target="_blank" class="action-btn flex items-center justify-center gap-1 rounded-xl bg-sky-400 py-2 text-[11px] font-black text-slate-950">
+                  <i class="fa-brands fa-whatsapp"></i> واتساب
+                </a>
+                <a href="tel:01551503855" class="action-btn flex items-center justify-center gap-1 rounded-xl border border-sky-300/40 bg-slate-950/70 py-2 text-[11px] font-extrabold text-sky-200">
+                  <i class="fa-solid fa-phone-volume"></i> اتصال
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/90 py-6 text-center text-sm text-slate-400">
+      <p>© <span id="ui-footer-brand">ملعب السلام الرياضي</span> — ملعب سداسي • خورشيد (24 ساعة) • إدارة <span id="ui-footer-manager" class="text-slate-200 font-bold">أ. أشرف هدهود</span> • حكم المنتصف: <span class="text-amber-300 font-bold">أحمد هدهود</span> • مساعدة الموقع: <button type="button" onclick="openSiteHelpModal()" class="text-sky-300 font-bold underline">01551503855</button></p>
+    </footer>
+  </div>
+
+  <!-- Site Help Modal (01551503855) -->
+  <div id="site-help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+    <div class="glass-box max-h-[88vh] w-full max-w-lg overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-lg font-black text-sky-300"><i class="fa-solid fa-circle-question"></i> مساعدة الموقع (01551503855)</h4>
+        <button type="button" onclick="closeModal('site-help-modal')" class="action-btn rounded-xl bg-rose-500/20 px-3 py-1 text-rose-300">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-200">
+        <div class="rounded-xl border border-white/10 bg-slate-900/75 p-3">
+          <strong class="text-emerald-300">1. تسجيل الدخول والحجز:</strong> سجل برقم موبايلك وكلمة مرور لحفظ بياناتك في قاعدة البيانات ثم اختر القسم واليوم والساعة.
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/75 p-3">
+          <strong class="text-amber-300">2. متابعة حالة الميعاد:</strong> من زر حسابك في الأعلى أو «عرض حجوزاتي» تعرف إذا كان الميعاد <strong>متاح ومؤكد</strong> أو <strong>غير متاح</strong> مع رد الإدارة.
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/75 p-3">
+          <strong class="text-sky-300">3. مساعدة فنية للموقع:</strong> لأي استفسار أو مشكلة في استخدام الموقع تواصل على رقم المساعدة <strong class="text-white">01551503855</strong>.
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <a href="https://wa.me/201551503855?text=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" class="action-btn flex items-center justify-center gap-1.5 rounded-xl bg-sky-400 py-2.5 text-xs font-black text-slate-950">
+          <i class="fa-brands fa-whatsapp"></i> واتساب مساعدة الموقع
+        </a>
+        <a href="tel:01551503855" class="action-btn flex items-center justify-center gap-1.5 rounded-xl border border-sky-300/40 bg-slate-900 py-2.5 text-xs font-extrabold text-sky-200">
+          <i class="fa-solid fa-phone-volume"></i> اتصال 01551503855
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Login / Register Modal -->
+  <div id="client-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+    <div class="glass-box w-full max-w-md p-6">
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-lg font-black text-white">حساب العميل في قاعدة البيانات</h4>
+        <button type="button" onclick="closeModal('client-auth-modal')" class="action-btn rounded-xl bg-rose-500/20 px-3 py-1 text-rose-300">✕</button>
+      </div>
+
+      <div class="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-900/90 p-1">
+        <button type="button" id="tab-client-login" onclick="setClientAuthMode('login')" class="action-btn rounded-lg py-2 text-xs font-black bg-emerald-500 text-slate-950">تسجيل دخول</button>
+        <button type="button" id="tab-client-reg" onclick="setClientAuthMode('register')" class="action-btn rounded-lg py-2 text-xs font-extrabold text-slate-300">حساب جديد</button>
+      </div>
+
+      <form id="client-login-form" class="space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">رقم الموبايل</label>
+          <input id="c-login-phone" type="tel" required placeholder="01xxxxxxxxx" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">كلمة المرور</label>
+          <input id="c-login-pass" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-emerald-400" />
+        </div>
+        <button type="submit" class="action-btn w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-black text-slate-950">دخول</button>
+      </form>
+
+      <form id="client-register-form" class="hidden space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">الاسم الكامل</label>
+          <input id="c-reg-name" type="text" required placeholder="اكتب اسمك" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">رقم الموبايل</label>
+          <input id="c-reg-phone" type="tel" required placeholder="01xxxxxxxxx" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">كلمة مرور لحسابك</label>
+          <input id="c-reg-pass" type="password" required minlength="4" placeholder="4 أحرف أو أرقام على الأقل" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-sky-400" />
+        </div>
+        <button type="submit" class="action-btn w-full rounded-xl bg-sky-400 py-2.5 text-sm font-black text-slate-950">حفظ وإنشاء الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client Bookings & Replies Modal -->
+  <div id="client-bookings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+    <div class="glass-box max-h-[88vh] w-full max-w-2xl overflow-y-auto p-6">
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-lg font-black text-white"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i> حجوزاتي وحالة المواعيد</h4>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutClient()" class="action-btn rounded-xl bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-300">خروج</button>
+          <button type="button" onclick="closeModal('client-bookings-modal')" class="action-btn rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white">✕</button>
+        </div>
+      </div>
+      <div id="client-bookings-content" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Admin Password Gate Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+    <div class="glass-box w-full max-w-sm p-6">
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 class="text-lg font-black text-amber-300"><i class="fa-solid fa-lock"></i> دخول الأدمن</h4>
+        <button type="button" onclick="closeModal('admin-login-modal')" class="action-btn rounded-xl bg-rose-500/20 px-3 py-1 text-rose-300">✕</button>
+      </div>
+      <form id="admin-gate-form" class="space-y-4">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">كلمة سر الإدارة</label>
+          <input id="admin-pass-field" type="password" required placeholder="أدخل كلمة السر" class="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-white outline-none focus:border-amber-400" />
+        </div>
+        <button type="submit" class="action-btn w-full rounded-xl bg-amber-400 py-2.5 text-sm font-black text-slate-950">فتح لوحة التحكم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard & Live Site Editor Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md">
+    <div class="glass-box max-h-[90vh] w-full max-w-4xl overflow-y-auto p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <h4 class="text-lg sm:text-xl font-black text-amber-300"><i class="fa-solid fa-sliders"></i> لوحة تحكم الأدمن وتعديل الموقع</h4>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="action-btn rounded-xl bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-300">تسجيل خروج</button>
+          <button type="button" onclick="closeModal('admin-panel-modal')" class="action-btn rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white">✕</button>
+        </div>
+      </div>
+
+      <div class="mb-5 flex flex-wrap gap-2">
+        <button type="button" id="adm-tab-bookings" onclick="switchAdminTab('bookings')" class="action-btn rounded-xl bg-emerald-500 px-4 py-2 text-xs font-black text-slate-950">الحجوزات والردود</button>
+        <button type="button" id="adm-tab-clients" onclick="switchAdminTab('clients')" class="action-btn rounded-xl bg-white/10 px-4 py-2 text-xs font-extrabold text-slate-200">قاعدة العملاء</button>
+        <button type="button" id="adm-tab-edit" onclick="switchAdminTab('edit')" class="action-btn rounded-xl bg-white/10 px-4 py-2 text-xs font-extrabold text-slate-200">تعديل بيانات الموقع</button>
+      </div>
+
+      <div id="adm-view-bookings" class="space-y-3"></div>
+      <div id="adm-view-clients" class="hidden space-y-2.5"></div>
+      <div id="adm-view-edit" class="hidden space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INTERACTIVE BOUNCING BALLS + CLICK RIPPLES & SPARKS
+    // =========================================================================
+    let challengeMode = "football";
+    let duelScores = { messi: 0, ronaldo: 0 };
+    let goalBannerTimer = null;
+
+    function updateDialogue(speaker, mainText, replyText) {
+      const tag = document.getElementById("dialogue-speaker-tag");
+      const mainEl = document.getElementById("dialogue-main-line");
+      const replyEl = document.getElementById("dialogue-reply-line");
+      if (!tag || !mainEl || !replyEl) return;
+
+      if (speaker === "messi") {
+        tag.className = "rounded-full bg-sky-500/20 px-2 py-0.5 text-sky-300";
+        tag.textContent = "ميسي • منتخب الأرجنتين";
+      } else {
+        tag.className = "rounded-full bg-amber-400/20 px-2 py-0.5 text-amber-300";
+        tag.textContent = "رونالدو • منتخب البرتغال";
+      }
+      mainEl.textContent = mainText;
+      replyEl.textContent = replyText;
+    }
+
+    function showGoalCelebration(scorerName, flagLabel) {
+      const banner = document.getElementById("goal-celebration-banner");
+      const title = document.getElementById("goal-scorer-title");
+      if (!banner || !title) return;
+
+      title.textContent = `جووول! هدف لـ ${scorerName} (${flagLabel}) ⚽🔥`;
+      banner.classList.remove("hidden", "goal-banner-anim");
+      void banner.offsetWidth;
+      banner.classList.add("goal-banner-anim");
+
+      clearTimeout(goalBannerTimer);
+      goalBannerTimer = setTimeout(() => {
+        banner.classList.remove("goal-banner-anim");
+        banner.classList.add("hidden");
+      }, 1450);
+    }
+
+    function setChallengeMode(mode) {
+      challengeMode = mode;
+      const btnFoot = document.getElementById("mode-btn-football");
+      const btnKar = document.getElementById("mode-btn-karate");
+      const badge = document.getElementById("challenge-mode-badge");
+      const ball = document.getElementById("duel-football");
+      const mBelt = document.getElementById("messi-belt");
+      const rBelt = document.getElementById("ronaldo-belt");
+      const statusTxt = document.getElementById("duel-status-text");
+
+      if (mode === "football") {
+        btnFoot.className = "action-btn rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-slate-950";
+        btnKar.className = "action-btn rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold text-amber-300 border border-amber-400/30";
+        badge.textContent = "تحدي الكورة";
+        ball.classList.remove("hidden");
+        ball.setAttribute("transform", "translate(210, 234)");
+        mBelt.classList.add("hidden");
+        rBelt.classList.add("hidden");
+        statusTxt.textContent = "الأرجنتين ضد البرتغال في الجوان: سجل هدف أو اضرب كاراتيه!";
+        updateDialogue(
+          "messi",
+          "ميسي (الأرجنتين): الكورة في الجوان يا رونالدو، هجيب هدف دلوقتي!",
+          "رونالدو (البرتغال): مش هعديها بالساهل، أنا جاهز للجوان وللكاراتيه!"
+        );
+      } else {
+        btnKar.className = "action-btn rounded-full bg-amber-400 px-3 py-1 text-[11px] font-black text-slate-950";
+        btnFoot.className = "action-btn rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold text-emerald-300 border border-emerald-400/30";
+        badge.textContent = "تحدي الكاراتيه";
+        ball.classList.add("hidden");
+        mBelt.classList.remove("hidden");
+        rBelt.classList.remove("hidden");
+        statusTxt.textContent = "تحدي الكاراتيه: تبادل لكمات وضربات بين الأرجنتين والبرتغال!";
+        updateDialogue(
+          "ronaldo",
+          "رونالدو (البرتغال): حزام الكاراتيه جاهز، استعد لضربة قوية!",
+          "ميسي (الأرجنتين): دفاعي صلب وهرد عليك بضربة كاراتيه سريعة!"
+        );
+      }
+      showToast(mode === "football" ? "⚽ تم اختيار تحدي الكورة والجوان" : "🥋 تم اختيار تحدي الكاراتيه");
+    }
+
+    function triggerHeroDuel(attacker) {
+      const mEl = document.getElementById("fighter-messi");
+      const rEl = document.getElementById("fighter-ronaldo");
+      const mLeg = document.getElementById("messi-front-leg");
+      const rLeg = document.getElementById("ronaldo-front-leg");
+      const ball = document.getElementById("duel-football");
+      const impact = document.getElementById("duel-impact");
+      const statusTxt = document.getElementById("duel-status-text");
+
+      mEl.classList.remove("duel-lunge-right", "duel-hit");
+      rEl.classList.remove("duel-lunge-left", "duel-hit");
+      mLeg.classList.remove("kick-active-right");
+      rLeg.classList.remove("kick-active-left");
+      void mEl.offsetWidth;
+
+      if (attacker === "messi") {
+        mEl.classList.add("duel-lunge-right");
+        rEl.classList.add("duel-hit");
+        duelScores.messi += 1;
+        setElementText("score-messi", duelScores.messi);
+        if (challengeMode === "football") {
+          mLeg.classList.add("kick-active-right");
+          ball.setAttribute("transform", "translate(388, 198)");
+          statusTxt.textContent = "جووول! ميسي يسجل هدف للأرجنتين في الجوان!";
+          showGoalCelebration("ميسي", "الأرجنتين");
+          updateDialogue(
+            "messi",
+            "ميسي: جوووول! هدف في الجوان باسم الأرجنتين! شفت الكورة؟",
+            "رونالدو: هدف حلو يا ميسي، بس الماتش لسه شغال وهرد في الجوان!"
+          );
+        } else {
+          statusTxt.textContent = "ميسي يوجه ضربة كاراتيه قوية لرونالدو!";
+          updateDialogue(
+            "messi",
+            "ميسي: خد ضربة الكاراتيه دي من منتخب الأرجنتين!",
+            "رونالدو: آه! ضربة قوية بس أنا واقف على رجلي وهردلك!"
+          );
+        }
+      } else {
+        rEl.classList.add("duel-lunge-left");
+        mEl.classList.add("duel-hit");
+        duelScores.ronaldo += 1;
+        setElementText("score-ronaldo", duelScores.ronaldo);
+        if (challengeMode === "football") {
+          rLeg.classList.add("kick-active-left");
+          ball.setAttribute("transform", "translate(32, 198)");
+          statusTxt.textContent = "جووول! رونالدو يسجل هدف للبرتغال في الجوان!";
+          showGoalCelebration("رونالدو", "البرتغال");
+          updateDialogue(
+            "ronaldo",
+            "رونالدو: جوووول! صاروخ في الجوان لمنتخب البرتغال!",
+            "ميسي: برافو يا رونالدو، هدف عالمي! يلا نكمل اللعب!"
+          );
+        } else {
+          statusTxt.textContent = "رونالدو يوجه لكمة وضربة كاراتيه لميسي!";
+          updateDialogue(
+            "ronaldo",
+            "رونالدو: استقبل ضربة الكاراتيه البرتغالية دي يا ميسي!",
+            "ميسي: تمام يا رونالدو، نكمل اللعب بروح رياضية في السلام!"
+          );
+        }
+      }
+
+      impact.classList.remove("opacity-0", "clash-burst");
+      void impact.offsetWidth;
+      impact.classList.add("clash-burst");
+      boostAllBalls();
+
+      setTimeout(() => {
+        mEl.classList.remove("duel-lunge-right", "duel-hit");
+        rEl.classList.remove("duel-lunge-left", "duel-hit");
+        mLeg.classList.remove("kick-active-right");
+        rLeg.classList.remove("kick-active-left");
+        if (challengeMode === "football") {
+          ball.setAttribute("transform", "translate(210, 234)");
+        }
+      }, 480);
+    }
+
+    const canvas = document.getElementById("balls-stage");
+    const ctx = canvas.getContext("2d");
+    let balls = [];
+    const pointer = { x: -999, y: -999 };
+
+    function resizeBallsCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createBalls() {
+      const palette = ["#22c55e", "#38bdf8", "#facc15", "#a855f7", "#f97316"];
+      const count = window.innerWidth < 640 ? 9 : 15;
+      balls = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * (canvas.width || 1000),
+        y: Math.random() * (canvas.height || 700),
+        vx: (Math.random() - 0.5) * 2.6,
+        vy: (Math.random() - 0.5) * 2.6,
+        r: 14 + (idx % 4) * 7,
+        color: palette[idx % palette.length],
+        spin: Math.random() * Math.PI * 2,
+        vSpin: (Math.random() - 0.5) * 0.06
+      }));
+    }
+
+    function boostAllBalls() {
+      balls.forEach(b => {
+        b.vx += (Math.random() - 0.5) * 14;
+        b.vy -= 6 + Math.random() * 10;
+        b.vSpin += (Math.random() - 0.5) * 0.25;
+      });
+      showToast("⚽ الكور انطلقت في الملعب!");
+    }
+
+    function drawBallsLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const b of balls) {
+        const dx = b.x - pointer.x;
+        const dy = b.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < 150) {
+          const push = (150 - dist) / 150;
+          b.vx += (dx / dist) * push * 0.65;
+          b.vy += (dy / dist) * push * 0.65;
+        }
+
+        b.x += b.vx;
+        b.y += b.vy;
+        b.spin += b.vSpin;
+
+        b.vx *= 0.992;
+        b.vy *= 0.992;
+        const speed = Math.hypot(b.vx, b.vy);
+        if (speed < 0.7) {
+          b.vx += (Math.random() - 0.5) * 0.4;
+          b.vy += (Math.random() - 0.5) * 0.4;
+        } else if (speed > 13) {
+          b.vx = (b.vx / speed) * 13;
+          b.vy = (b.vy / speed) * 13;
+        }
+
+        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+        if (b.x + b.r > canvas.width) { b.x = canvas.width - b.r; b.vx = -Math.abs(b.vx); }
+        if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); }
+        if (b.y + b.r > canvas.height) { b.y = canvas.height - b.r; b.vy = -Math.abs(b.vy); }
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.spin);
+        ctx.globalAlpha = 0.24;
+
+        const grad = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, b.r * 0.1, 0, 0, b.r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.35, b.color);
+        grad.addColorStop(1, "#020617");
+
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r * 0.62, 0, Math.PI);
+        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawBallsLoop);
+    }
+
+    document.addEventListener("pointerdown", e => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+
+      const ripple = document.createElement("div");
+      ripple.className = "click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 680);
+
+      const sparkColors = ["#22c55e", "#38bdf8", "#facc15"];
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI * 2 * i) / 6;
+        const dist = 28 + Math.random() * 22;
+        const spark = document.createElement("div");
+        spark.className = "click-spark";
+        spark.style.left = `${e.clientX}px`;
+        spark.style.top = `${e.clientY}px`;
+        spark.style.background = sparkColors[i % sparkColors.length];
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 580);
+      }
+    });
+
+    window.addEventListener("pointermove", e => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+
+    window.addEventListener("resize", resizeBallsCanvas);
+
+    // =========================================================================
+    // 2. DATA, CLIENT DATABASE & ADMIN PASSWORD HASH (10102009)
+    // =========================================================================
+    const ADMIN_PASS_HASH = "e34a8466468a14873589803f78b4b4c6f1167e36b7c5476496e68a232b013493";
+
+    const INITIAL_SITE = {
+      brandName: "ملعب السلام الرياضي",
+      heroTitle: "متعة الكورة والرياضة في خورشيد على أصولها",
+      heroDesc: "استمتع بأقوى الأجواء في ملعب السلام الرياضي السداسي بإدارة أ. أشرف هدهود وتحكيم أحمد هدهود في المنتصف. سجل دخولك برقمك واحجز ميعادك فوراً، ومعانا أكاديمية كورة كابتن أحمد ياقوت، كونغ فو كابتن حسن دسوقي، وكاراتيه كابتن مصطفى صالح.",
+      manager: "أ. أشرف هدهود",
+      location: "منطقة خورشيد",
+      phone: "01145455977",
+      services: [
+        { title: "الملعب السداسي", coach: "مفتوح 24 ساعة • حكم: أحمد هدهود", icon: "fa-futbol", badge: "ملعب سداسي", desc: "ملعب سداسي مجهز للعب الفردي والماتشات والدورات على مدار 24 ساعة في خورشيد مع تحكيم أحمد هدهود." },
+        { title: "أكاديمية كرة القدم", coach: "كابتن أحمد ياقوت", icon: "fa-trophy", badge: "أكاديمية كورة", desc: "تدريب مهارات وتأسيس وتطوير لاعبي كرة القدم بقيادة كابتن أحمد ياقوت." },
+        { title: "نادي الكونغ فو", coach: "كابتن حسن دسوقي", icon: "fa-hand-fist", badge: "كونغ فو", desc: "تدريبات الكونغ فو واللياقة والانضباط تحت إشراف كابتن حسن دسوقي." },
+        { title: "نادي الكاراتيه", coach: "كابتن مصطفى صالح", icon: "fa-medal", badge: "كاراتيه", desc: "تعليم الكاراتيه وتأهيل الأبطال والأحزمة مع كابتن مصطفى صالح." },
+        { title: "السايبر والألعاب", coach: "شغال 24 ساعة", icon: "fa-gamepad", badge: "سايبر", desc: "أجهزة ألعاب وإنترنت سريع في أي وقت طوال اليوم والليل." },
+        { title: "الكافيه والملاهي", coach: "عائلات وأصحاب", icon: "fa-mug-hot", badge: "كافيه + ملاهي", desc: "جلسات كافيه ومشروبات مع ملاهي ممتعة للأطفال والعائلات." }
+      ]
+    };
+
+    let siteConfig = JSON.parse(localStorage.getItem("salam_v2_site")) || INITIAL_SITE;
+    let clientDB = JSON.parse(localStorage.getItem("salam_v2_clients")) || [];
+    let bookingDB = JSON.parse(localStorage.getItem("salam_v2_bookings")) || [];
+    let activeClient = JSON.parse(localStorage.getItem("salam_v2_active_client")) || null;
+    let isAdminAuth = sessionStorage.getItem("salam_v2_admin") === "true";
+
+    async function sha256Hex(plainText) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(plainText));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function saveAllStorage() {
+      localStorage.setItem("salam_v2_site", JSON.stringify(siteConfig));
+      localStorage.setItem("salam_v2_clients", JSON.stringify(clientDB));
+      localStorage.setItem("salam_v2_bookings", JSON.stringify(bookingDB));
+      if (activeClient) {
+        localStorage.setItem("salam_v2_active_client", JSON.stringify(activeClient));
+      } else {
+        localStorage.removeItem("salam_v2_active_client");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function openSiteHelpModal() {
+      openModal("site-help-modal");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 3. RENDERING SITE, SERVICES & CLIENT GATE
+    // =========================================================================
+    function setElementText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setElementAttr(id, attr, value) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute(attr, value);
+    }
+
+    function renderSite() {
+      setElementText("ui-brand-name", siteConfig.brandName);
+      setElementText("ui-hero-title", siteConfig.heroTitle);
+      setElementText("ui-hero-desc", siteConfig.heroDesc);
+      setElementText("ui-manager-inline", siteConfig.manager);
+      setElementText("ui-manager-card", siteConfig.manager);
+      setElementText("ui-location-card", siteConfig.location);
+      setElementText("ui-phone-card", siteConfig.phone);
+      setElementText("ui-contact-manager", siteConfig.manager);
+      setElementText("ui-contact-phone", siteConfig.phone);
+      setElementText("ui-footer-brand", siteConfig.brandName);
+      setElementText("ui-footer-manager", siteConfig.manager);
+
+      const intlPhone = siteConfig.phone.replace(/^0/, "20");
+      setElementAttr("wa-direct-btn", "href", `https://wa.me/${intlPhone}`);
+      setElementAttr("tel-direct-btn", "href", `tel:${siteConfig.phone}`);
+
+      const grid = document.getElementById("services-grid");
+      const select = document.getElementById("book-service");
+      if (!grid || !select) return;
+      grid.innerHTML = "";
+      select.innerHTML = "";
+
+      siteConfig.services.forEach(srv => {
+        const card = document.createElement("div");
+        card.className = "glass-box sport-card flex flex-col justify-between p-6";
+        card.innerHTML = `
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-xl text-emerald-400 border border-emerald-400/30">
+                <i class="fa-solid ${srv.icon}"></i>
+              </div>
+              <span class="rounded-full bg-sky-400/15 px-3 py-1 text-xs font-extrabold text-sky-300 border border-sky-400/30">${srv.badge}</span>
+            </div>
+            <h4 class="text-xl font-black text-white">${srv.title}</h4>
+            <p class="mt-1 text-sm font-extrabold text-amber-300"><i class="fa-solid fa-user-check"></i> ${srv.coach}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">${srv.desc}</p>
+          </div>
+          <button type="button" onclick="selectServiceAndGo('${srv.title}')" class="action-btn mt-5 w-full rounded-xl border border-emerald-400/35 bg-emerald-500/15 py-2.5 text-xs sm:text-sm font-black text-emerald-300 hover:bg-emerald-500 hover:text-slate-950">
+            احجز هذا القسم الآن
+          </button>
+        `;
+
+        card.addEventListener("mousemove", ev => {
+          const r = card.getBoundingClientRect();
+          const rx = ((ev.clientY - r.top) / r.height - 0.5) * -10;
+          const ry = ((ev.clientX - r.left) / r.width - 0.5) * 10;
+          card.style.transform = `perspective(800px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg)";
+        });
+
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = `${srv.title} (${srv.coach})`;
+        opt.textContent = `${srv.title} — ${srv.coach}`;
+        select.appendChild(opt);
+      });
+
+      refreshClientUI();
+      refreshAdminHeader();
+    }
+
+    function selectServiceAndGo(title) {
+      const sel = document.getElementById("book-service");
+      if (sel) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value.startsWith(title)) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      const sec = document.getElementById("booking-section");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function refreshClientUI() {
+      const slot = document.getElementById("client-header-slot");
+      const gate = document.getElementById("client-gate-box");
+      const form = document.getElementById("booking-form");
+      if (!slot || !gate || !form) return;
+
+      if (activeClient) {
+        const myOrders = bookingDB.filter(b => b.phone === activeClient.phone);
+        const unseen = myOrders.filter(b => b.unseenUpdate).length;
+        slot.innerHTML = `
+          <button type="button" onclick="openClientBookingsModal()" class="action-btn rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-black text-emerald-300">
+            <i class="fa-solid fa-database"></i> ${activeClient.name} (${myOrders.length})${unseen ? ` • ${unseen} جديد` : ""}
+          </button>
+        `;
+        gate.classList.add("hidden");
+        form.classList.remove("hidden");
+        setElementText("active-client-label", `${activeClient.name} • ${activeClient.phone}`);
+        const nameInp = document.getElementById("book-name");
+        const phoneInp = document.getElementById("book-phone");
+        if (nameInp) nameInp.value = activeClient.name;
+        if (phoneInp) phoneInp.value = activeClient.phone;
+      } else {
+        slot.innerHTML = `
+          <button type="button" onclick="openClientModal('login')" class="action-btn rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-black text-slate-950">
+            <i class="fa-solid fa-right-to-bracket"></i> دخول العميل
+          </button>
+        `;
+        gate.classList.remove("hidden");
+        form.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 4. CLIENT AUTH & BOOKINGS WITH INSTANT STATUS VISIBILITY
+    // =========================================================================
+    function openClientModal(mode) {
+      setClientAuthMode(mode);
+      openModal("client-auth-modal");
+    }
+
+    function setClientAuthMode(mode) {
+      const loginForm = document.getElementById("client-login-form");
+      const regForm = document.getElementById("client-register-form");
+      const tabL = document.getElementById("tab-client-login");
+      const tabR = document.getElementById("tab-client-reg");
+      if (!loginForm || !regForm || !tabL || !tabR) return;
+
+      if (mode === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        tabL.className = "action-btn rounded-lg py-2 text-xs font-black bg-emerald-500 text-slate-950";
+        tabR.className = "action-btn rounded-lg py-2 text-xs font-extrabold text-slate-300";
+      } else {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        tabR.className = "action-btn rounded-lg py-2 text-xs font-black bg-sky-400 text-slate-950";
+        tabL.className = "action-btn rounded-lg py-2 text-xs font-extrabold text-slate-300";
+      }
+    }
+
+    const clientRegFormEl = document.getElementById("client-register-form");
+    if (clientRegFormEl) {
+      clientRegFormEl.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = document.getElementById("c-reg-name").value.trim();
+        const phone = document.getElementById("c-reg-phone").value.trim();
+        const pass = document.getElementById("c-reg-pass").value.trim();
+
+        if (phone.length < 8) {
+          showToast("اكتب رقم موبايل صحيح");
+          return;
+        }
+
+        const passHash = await sha256Hex(pass);
+        const existingIdx = clientDB.findIndex(c => c.phone === phone);
+
+        if (existingIdx >= 0) {
+          clientDB[existingIdx].name = name;
+          clientDB[existingIdx].passHash = passHash;
+        } else {
+          clientDB.unshift({
+            id: Date.now(),
+            name,
+            phone,
+            passHash,
+            registeredAt: new Date().toLocaleDateString("ar-EG")
+          });
+        }
+
+        activeClient = { name, phone };
+        saveAllStorage();
+        closeModal("client-auth-modal");
+        e.target.reset();
+        refreshClientUI();
+        showToast("✅ تم حفظ رقمك وإنشاء حسابك بنجاح");
+      });
+    }
+
+    const clientLoginFormEl = document.getElementById("client-login-form");
+    if (clientLoginFormEl) {
+      clientLoginFormEl.addEventListener("submit", async e => {
+        e.preventDefault();
+        const phone = document.getElementById("c-login-phone").value.trim();
+        const pass = document.getElementById("c-login-pass").value.trim();
+        const passHash = await sha256Hex(pass);
+
+        const user = clientDB.find(c => c.phone === phone && c.passHash === passHash);
+        if (!user) {
+          showToast("❌ الرقم أو كلمة المرور غير صحيحة");
+          return;
+        }
+
+        activeClient = { name: user.name, phone: user.phone };
+        saveAllStorage();
+        closeModal("client-auth-modal");
+        e.target.reset();
+        refreshClientUI();
+        showToast(`👋 أهلاً بك يا ${user.name}`);
+      });
+    }
+
+    function logoutClient() {
+      activeClient = null;
+      saveAllStorage();
+      closeModal("client-bookings-modal");
+      refreshClientUI();
+      showToast("تم تسجيل الخروج من حساب العميل");
+    }
+
+    const bookingFormEl = document.getElementById("booking-form");
+    if (bookingFormEl) {
+      bookingFormEl.addEventListener("submit", e => {
+        e.preventDefault();
+        if (!activeClient) {
+          openClientModal("login");
+          return;
+        }
+
+        const item = {
+          id: Date.now(),
+          name: document.getElementById("book-name").value.trim() || activeClient.name,
+          phone: activeClient.phone,
+          service: document.getElementById("book-service").value,
+          date: document.getElementById("book-date").value,
+          time: document.getElementById("book-time").value,
+          notes: document.getElementById("book-notes").value.trim(),
+          status: "pending",
+          adminReply: "",
+          unseenUpdate: false
+        };
+
+        bookingDB.unshift(item);
+        saveAllStorage();
+        const notesEl = document.getElementById("book-notes");
+        if (notesEl) notesEl.value = "";
+        refreshClientUI();
+        showToast("✅ تم تسجيل حجزك في قاعدة البيانات");
+      });
+    }
+
+    function openClientBookingsModal() {
+      if (!activeClient) {
+        openClientModal("login");
+        return;
+      }
+
+      bookingDB = bookingDB.map(b => b.phone === activeClient.phone ? { ...b, unseenUpdate: false } : b);
+      saveAllStorage();
+      refreshClientUI();
+
+      const mine = bookingDB.filter(b => b.phone === activeClient.phone);
+      const wrap = document.getElementById("client-bookings-content");
+      if (!wrap) return;
+
+      if (!mine.length) {
+        wrap.innerHTML = `<p class="py-8 text-center text-slate-400">لا توجد حجوزات مسجلة لهذا الرقم حتى الآن.</p>`;
+      } else {
+        const badgeStyle = {
+          pending: { label: "قيد المراجعة", cls: "bg-amber-400/20 text-amber-300 border-amber-400/40" },
+          confirmed: { label: "متاح ومؤكد", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" },
+          busy: { label: "غير متاح", cls: "bg-rose-500/20 text-rose-300 border-rose-400/40" }
+        };
+
+        wrap.innerHTML = mine.map(b => {
+          const st = badgeStyle[b.status] || badgeStyle.pending;
+          return `
+            <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="text-white">${b.service}</strong>
+                <span class="rounded-full border px-3 py-0.5 text-xs font-black ${st.cls}">${st.label}</span>
+              </div>
+              <div class="text-xs text-slate-300">
+                📅 ${b.date} • ⏰ ${b.time} ${b.notes ? `• 📝 ${b.notes}` : ""}
+              </div>
+              ${b.adminReply ? `
+                <div class="rounded-xl border border-sky-400/30 bg-sky-500/10 p-3 text-xs text-sky-200">
+                  <strong>رد الإدارة:</strong> ${b.adminReply}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      openModal("client-bookings-modal");
+    }
+
+    // =========================================================================
+    // 5. ADMIN PANEL, BOOKING STATUS ("متاح / غير متاح") & SITE EDITOR
+    // =========================================================================
+    function refreshAdminHeader() {
+      setElementText("admin-header-label", isAdminAuth ? "لوحة الأدمن" : "الإدارة");
+    }
+
+    function openAdminGate() {
+      if (isAdminAuth) {
+        renderAdminViews();
+        openModal("admin-panel-modal");
+      } else {
+        openModal("admin-login-modal");
+      }
+    }
+
+    const adminGateFormEl = document.getElementById("admin-gate-form");
+    if (adminGateFormEl) {
+      adminGateFormEl.addEventListener("submit", async e => {
+        e.preventDefault();
+        const inputPass = document.getElementById("admin-pass-field").value;
+        const hash = await sha256Hex(inputPass);
+        if (hash !== ADMIN_PASS_HASH) {
+          showToast("❌ كلمة سر الأدمن غير صحيحة");
+          return;
+        }
+        isAdminAuth = true;
+        sessionStorage.setItem("salam_v2_admin", "true");
+        closeModal("admin-login-modal");
+        document.getElementById("admin-pass-field").value = "";
+        refreshAdminHeader();
+        renderAdminViews();
+        openModal("admin-panel-modal");
+        showToast("🔓 تم فتح لوحة الأدمن");
+      });
+    }
+
+    function logoutAdmin() {
+      isAdminAuth = false;
+      sessionStorage.removeItem("salam_v2_admin");
+      closeModal("admin-panel-modal");
+      refreshAdminHeader();
+      showToast("تم تسجيل خروج الأدمن");
+    }
+
+    function switchAdminTab(tab) {
+      ["bookings", "clients", "edit"].forEach(t => {
+        const viewEl = document.getElementById(`adm-view-${t}`);
+        const btn = document.getElementById(`adm-tab-${t}`);
+        if (viewEl) viewEl.classList.toggle("hidden", t !== tab);
+        if (btn) {
+          btn.className = t === tab
+            ? "action-btn rounded-xl bg-emerald-500 px-4 py-2 text-xs font-black text-slate-950"
+            : "action-btn rounded-xl bg-white/10 px-4 py-2 text-xs font-extrabold text-slate-200";
+        }
+      });
+    }
+
+    function renderAdminViews() {
+      const bWrap = document.getElementById("adm-view-bookings");
+      if (bWrap) {
+        if (!bookingDB.length) {
+          bWrap.innerHTML = `<p class="py-6 text-center text-slate-400">لا توجد حجوزات حتى الآن.</p>`;
+        } else {
+          const statusText = { pending: "قيد المراجعة", confirmed: "متاح ومؤكد", busy: "غير متاح" };
+          bWrap.innerHTML = bookingDB.map(b => `
+            <div class="rounded-2xl border border-white/10 bg-slate-900/80 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <strong class="text-white">${b.name}</strong>
+                  <span class="mx-2 text-xs font-bold text-emerald-300">${b.phone}</span>
+                  <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-extrabold text-amber-300">${statusText[b.status] || "قيد المراجعة"}</span>
+                </div>
+                <div class="text-xs text-slate-300">${b.service} • ${b.date} • ${b.time}</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setBookingStatus(${b.id}, 'confirmed')" class="action-btn rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-black text-slate-950">متاح ومؤكد</button>
+                <button type="button" onclick="setBookingStatus(${b.id}, 'busy')" class="action-btn rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-black text-white">غير متاح</button>
+                <button type="button" onclick="removeBooking(${b.id})" class="action-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-rose-300">حذف</button>
+              </div>
+              <div class="flex gap-2">
+                <input id="reply-input-${b.id}" type="text" value="${b.adminReply || ""}" placeholder="اكتب رد الإدارة للعميل..." class="flex-1 rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-sky-400" />
+                <button type="button" onclick="sendAdminReply(${b.id})" class="action-btn rounded-xl bg-sky-400 px-4 py-2 text-xs font-black text-slate-950">إرسال الرد</button>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      const cWrap = document.getElementById("adm-view-clients");
+      if (cWrap) {
+        if (!clientDB.length) {
+          cWrap.innerHTML = `<p class="py-6 text-center text-slate-400">لا يوجد عملاء مسجلون بعد.</p>`;
+        } else {
+          cWrap.innerHTML = clientDB.map(c => `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-900/75 px-4 py-3 text-xs">
+              <strong class="text-white text-sm">${c.name}</strong>
+              <span class="font-bold text-emerald-300">${c.phone}</span>
+              <span class="text-slate-400">تاريخ التسجيل: ${c.registeredAt}</span>
+            </div>
+          `).join("");
+        }
+      }
+
+      const eWrap = document.getElementById("adm-view-edit");
+      if (eWrap) {
+        eWrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">اسم المكان</label>
+              <input id="ed-brand" type="text" value="${siteConfig.brandName}" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">اسم المدير</label>
+              <input id="ed-manager" type="text" value="${siteConfig.manager}" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">رقم التواصل</label>
+              <input id="ed-phone" type="text" value="${siteConfig.phone}" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">العنوان</label>
+              <input id="ed-location" type="text" value="${siteConfig.location}" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs font-bold text-slate-300">العنوان الرئيسي</label>
+              <input id="ed-hero-title" type="text" value="${siteConfig.heroTitle}" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs font-bold text-slate-300">الوصف</label>
+              <textarea id="ed-hero-desc" rows="2" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white">${siteConfig.heroDesc}</textarea>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-black text-sky-300">تعديل الأقسام والكباتن</div>
+            ${siteConfig.services.map((s, idx) => `
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl border border-white/10 bg-slate-900/70 p-3">
+                <input id="ed-srv-title-${idx}" type="text" value="${s.title}" class="rounded-lg border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+                <input id="ed-srv-coach-${idx}" type="text" value="${s.coach}" class="rounded-lg border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-amber-300" />
+                <input id="ed-srv-desc-${idx}" type="text" value="${s.desc}" class="rounded-lg border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-slate-200" />
+              </div>
+            `).join("")}
+          </div>
+
+          <button type="button" onclick="saveSiteEdits()" class="action-btn w-full rounded-xl bg-emerald-500 py-3 text-sm font-black text-slate-950">حفظ التعديلات في الموقع</button>
+        `;
+      }
+    }
+
+    function setBookingStatus(id, status) {
+      bookingDB = bookingDB.map(b => b.id === id ? { ...b, status, unseenUpdate: true } : b);
+      saveAllStorage();
+      renderAdminViews();
+      refreshClientUI();
+      showToast("تم تحديث حالة الحجز وستظهر للعميل فوراً");
+    }
+
+    function sendAdminReply(id) {
+      const inp = document.getElementById(`reply-input-${id}`);
+      const txt = inp ? inp.value.trim() : "";
+      if (!txt) {
+        showToast("اكتب نص الرد أولاً");
+        return;
+      }
+      bookingDB = bookingDB.map(b => b.id === id ? { ...b, adminReply: txt, unseenUpdate: true } : b);
+      saveAllStorage();
+      renderAdminViews();
+      refreshClientUI();
+      showToast("✅ تم إرسال الرد للعميل");
+    }
+
+    function removeBooking(id) {
+      bookingDB = bookingDB.filter(b => b.id !== id);
+      saveAllStorage();
+      renderAdminViews();
+      refreshClientUI();
+      showToast("تم حذف الحجز");
+    }
+
+    function saveSiteEdits() {
+      siteConfig.brandName = document.getElementById("ed-brand").value.trim() || siteConfig.brandName;
+      siteConfig.manager = document.getElementById("ed-manager").value.trim() || siteConfig.manager;
+      siteConfig.phone = document.getElementById("ed-phone").value.trim() || siteConfig.phone;
+      siteConfig.location = document.getElementById("ed-location").value.trim() || siteConfig.location;
+      siteConfig.heroTitle = document.getElementById("ed-hero-title").value.trim() || siteConfig.heroTitle;
+      siteConfig.heroDesc = document.getElementById("ed-hero-desc").value.trim() || siteConfig.heroDesc;
+
+      siteConfig.services = siteConfig.services.map((s, idx) => ({
+        ...s,
+        title: document.getElementById(`ed-srv-title-${idx}`).value.trim() || s.title,
+        coach: document.getElementById(`ed-srv-coach-${idx}`).value.trim() || s.coach,
+        desc: document.getElementById(`ed-srv-desc-${idx}`).value.trim() || s.desc
+      }));
+
+      saveAllStorage();
+      renderSite();
+      showToast("✅ تم حفظ وتحديث بيانات الموقع بالكامل");
+    }
+
+    window.addEventListener("storage", e => {
+      if (e.key === "salam_v2_bookings") {
+        bookingDB = JSON.parse(e.newValue || "[]");
+        refreshClientUI();
+        if (isAdminAuth) renderAdminViews();
+      }
+      if (e.key === "salam_v2_clients") {
+        clientDB = JSON.parse(e.newValue || "[]");
+        if (isAdminAuth) renderAdminViews();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      resizeBallsCanvas();
+      createBalls();
+      drawBallsLoop();
+
+      const dateEl = document.getElementById("book-date");
+      if (dateEl) dateEl.valueAsDate = new Date();
+
+      renderSite();
+    });
+  </script>
+</body>
+</html>
